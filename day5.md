@@ -37,13 +37,19 @@ Are candidate blood biomarkers from earlier PD studies (PLOD3 and LRRN3 from Guo
 - Small sample (38), one cohort, one platform
 - Original study used a lenient FDR threshold (< 0.1)
 - Clariom S may not include probes for every candidate gene
+  
+ ## Resolved 
+- Confirmed: PLOD3 and LRRN3 both have probes on GPL23159
 
-## To verify
-- Whether the Clariom S array has probes for PLOD3 and LRRN3
-- The gene "MDX1" from my notes: check the spelling in the abstract
-- PubMed search: has anyone tested PLOD3/LRRN3 or the Shamir signature in this dataset?
-- Check the DEG cutoffs and cross-validation details against the paper's Methods
+## Original code (found on GitHub)
+- Repository: mguillotfer/parkinson-microarray-analysis
+- Scripts, in order: 01 load data, 02 normalise and filter, 03 differential expression, 04 GSEA and CIBERSORTx input, 05 comparison with other studies
+- Script 02: RMA normalisation, then removes probes with no gene annotation, then keeps probes with expression > 4 (log2) in at least 16 samples; result is 18,091 probes
+- Script 03: limma with Condition + Sex, FDR adjustment, volcano plot and heatmap
+- Licence: not checked yet
 
-## Next
-- Finalise the question, hypothesis, objectives and methods outline
-- Fill in the remaining proposal sections
+## To verify (updated)
+- Do the PLOD3 and LRRN3 probes pass the filter above? (needs the data)
+- Where is matrix_dir defined? (probably script 01)
+- Does the repository have a LICENSE file? (check README)
+- PubMed searches: GSE290333; PLOD3 LRRN3 Parkinson PBMC; PLOD3 Parkinson peripheral blood mononuclear cells
